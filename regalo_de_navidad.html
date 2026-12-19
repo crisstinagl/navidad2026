@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Navidad ✨ Tu Regalo</title>
+    <!-- Fuente Inter para un acabado limpio estilo Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para utilidades rápidas y diseño responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================
+           ESTILOS BASE Y TIPOGRAFÍA
+           ========================================= */
+        :root {
+            --gold: #e5c17d;
+            --gold-light: #f8e5b9;
+            --bg-night: #070b14;
+            --bg-apple: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-night);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            overflow-x: clip;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: clip;
+            background-color: var(--bg-night);
+        }
+
+        /* Bloqueo de scroll mientras no se completa la gincana */
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .font-serif-festive {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* =========================================
+           CANVAS DE NIEVE Y CONFETI
+           ========================================= */
+        #snow-canvas, #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #confetti-canvas {
+            z-index: 60;
+        }
+
+        /* =========================================
+           ACTO 1: NAVIDAD + GINCANA
+           ========================================= */
+        .act1-bg {
+            background: radial-gradient(circle at 50% 20%, #152238 0%, #070b14 70%, #000000 100%);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #fceabb 0%, #e5c17d 50%, #c99742 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 193, 125, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .quiz-btn {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .quiz-btn:active {
+            transform: scale(0.97);
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(10px); opacity: 1; }
+        }
+
+        .animate-float-down {
+            animation: floatDown 1.8s ease-in-out infinite;
+        }
+
+        /* =========================================
+           ACTO 2: SCROLLYTELLING ESTILO APPLE
+           ========================================= */
+        #act2-scrollytelling {
+            background-color: #000000;
+            position: relative;
+            z-index: 20;
+        }
+
+        .scroll-track {
+            position: relative;
+            width: 100%;
+            height: 240vh; /* Altura amplia para controlar la animación con el scroll */
+        }
+
+        .sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100dvh;
+            min-height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .apple-gradient-text {
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apple-warm-text {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #fb7185 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .apple-cta-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%);
+            color: #000000;
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.28);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .apple-cta-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.45);
+        }
+
+        .apple-cta-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* =========================================
+           ACTO 3: MALETAS + TARJETA DE EMBARQUE
+           ========================================= */
+        #act3-final {
+            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #090d16 55%, #000000 100%);
+            min-height: 100vh;
+            position: relative;
+            z-index: 30;
+        }
+
+        /* Animación de las maletas */
+        .suitcase-wrapper {
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .suitcase-wrapper:hover {
+            transform: translateY(-6px) scale(1.03);
+        }
+
+        .suitcase-bounce {
+            animation: gentleBounce 2.4s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .suitcase-lid {
+            transform-origin: center bottom;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .suitcases-opened .suitcase-lid-left {
+            transform: translateY(-16px) rotate(-14deg);
+        }
+
+        .suitcases-opened .suitcase-lid-right {
+            transform: translateY(-16px) rotate(14deg);
+        }
+
+        .sparkle-burst {
+            opacity: 0;
+            transform: scale(0.4);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .suitcases-opened .sparkle-burst {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Tarjeta de embarque con muescas laterales */
+        .boarding-pass {
+            position: relative;
+            background: linear-gradient(145deg, #ffffff 0%, #f4f4f5 100%);
+            color: #18181b;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .ticket-divider {
+            position: relative;
+            border-top: 2px dashed #d4d4d8;
+        }
+
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -14px;
+            width: 28px;
+            height: 28px;
+            background-color: #0b0e19; /* Color del fondo detrás del billete */
+            border-radius: 50%;
+        }
+
+        .ticket-divider::before {
+            left: -14px;
+        }
+
+        .ticket-divider::after {
+            right: -14px;
+        }
+
+        /* Transiciones suaves de aparición */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <!-- Canvas para la nieve (Acto 1) y el confeti (Acto 3) -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =========================================================
+         VISTA PRINCIPAL (ACTO 1 + ACTO 2)
+         ========================================================= -->
+    <div id="main-experience">
+
+        <!-- ACTO 1: FELICITACIÓN DE NAVIDAD + MINI-GINCANA -->
+        <section id="act1-intro" class="act1-bg relative min-h-screen w-full flex flex-col items-center justify-center px-5 py-12 z-20">
+            <div class="w-full max-w-md mx-auto text-center">
+
+                <!-- Pantalla 1A: Saludo inicial -->
+                <div id="greeting-screen" class="fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200/30 bg-amber-200/10 text-amber-200 text-xs uppercase tracking-widest mb-6">
+                        <span>✨</span> Edición Especial Navidad
+                    </div>
+                    <h1 class="font-serif-festive text-4xl sm:text-5xl font-semibold mb-4 leading-tight">
+                        Feliz Navidad,<br>
+                        <span id="ui-boyfriend-name" class="gold-text">Amor</span>
+                    </h1>
+                    <p class="text-zinc-300 text-base sm:text-lg mb-8 leading-relaxed">
+                        Este año tu regalo no está envuelto en papel. Para desbloquearlo, tendrás que superar una mini-gincana de 2 pruebas.
+                    </p>
+                    <button id="btn-start-quiz" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-zinc-950 font-bold text-base shadow-lg shadow-amber-500/20 hover:brightness-110 transition-all active:scale-95">
+                        Empezar el reto 🎄
+                    </button>
+                </div>
+
+                <!-- Pantalla 1B: Contenedor de preguntas de la gincana -->
+                <div id="quiz-screen" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-left">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="quiz-step-badge" class="text-xs font-semibold uppercase tracking-widest text-amber-300">
+                            Prueba 1 de 2
+                        </span>
+                        <span class="text-xs text-zinc-400">🔐 Bloqueado</span>
+                    </div>
+
+                    <h2 id="quiz-question" class="text-xl sm:text-2xl font-bold text-white mb-6 leading-snug">
+                        <!-- Se rellena desde CONFIG -->
+                    </h2>
+
+                    <div id="quiz-options" class="flex flex-col gap-3">
+                        <!-- Botones generados por JS -->
+                    </div>
+
+                    <!-- Caja de feedback (sin usar alert) -->
+                    <div id="quiz-feedback" class="hidden mt-5 p-3.5 rounded-xl text-sm font-medium text-center transition-all">
+                    </div>
+                </div>
+
+                <!-- Pantalla 1C: Acceso concedido -->
+                <div id="unlocked-screen" class="hidden fade-in-up text-center">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-3xl">
+                        🔓
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-3 gold-text">
+                        Acceso concedido ✨
+                    </h2>
+                    <p class="text-zinc-300 text-base sm:text-lg mb-10">
+                        Lo has clavado. Ahora prepárate y<br>
+                        <strong class="text-white">desliza hacia abajo despacio...</strong>
+                    </p>
+                    <div class="flex flex-col items-center gap-2 text-amber-200/80 animate-float-down">
+                        <span class="text-xs uppercase tracking-widest">Sigue bajando</span>
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ACTO 2: SCROLLYTELLING ESTILO APPLE -->
+        <main id="act2-scrollytelling" class="hidden">
+
+            <!-- SLIDE 1: EL PLAN -->
+            <section class="scroll-track" id="track-1">
+                <div class="sticky-stage">
+                    <!-- Fondo visual atmosférico que hace zoom con el scroll -->
+                    <div id="s1-bg" class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none" style="transform: scale(1);">
+                        <img id="ui-slide1-img" src="" alt="Carretera y viaje" class="w-full h-full object-cover opacity-50" onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black"></div>
+                    </div>
+
+                    <div id="s1-content" class="relative z-10 max-w-2xl text-center px-4">
+                        <p class="text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-4">
+                            Pista 01
+                        </p>
+                        <h2 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight apple-gradient-text">
+                            Este año tu regalo no cabe en una caja...
+                        </h2>
+                        <p id="s1-sub" class="mt-6 text-lg sm:text-2xl text-zinc-400 font-light opacity-0">
+                            Porque es algo que llevas mucho tiempo queriendo hacer.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: EL CUÁNDO -->
+            <section class="scroll-track" id="track-2">
+                <div class="sticky-stage">
+                    <div id="s2-content" class="relative z-10 max-w-2xl text-center px-4">
+                        <!-- Icono calendario minimalista -->
+                        <div id="s2-icon" class="w-20 h-20 mx-auto mb-8 rounded-3xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center shadow-2xl">
+                            <span class="text-[10px] uppercase tracking-widest text-rose-400 font-bold">Primavera</span>
+                            <span class="text-3xl font-extrabold text-white leading-none mt-1">📅</span>
+                        </div>
+                        <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                            Tendrás que reservar unos días en <span class="apple-warm-text">Semana Santa</span>.
+                        </h2>
+                        <p id="s2-sub" class="mt-6 text-xl sm:text-3xl text-zinc-400 font-medium opacity-0">
+                            (Los que tú prefieras)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: EL DÓNDE (ODÓMETRO + PISTAS SUTILES DE LLEIDA) -->
+            <section class="scroll-track" id="track-3">
+                <div class="sticky-stage">
+                    <div class="relative z-10 max-w-2xl w-full flex flex-col items-center justify-center text-center px-4">
+                        <p class="text-zinc-500 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-2">
+                            Distancia al destino
+                        </p>
+                        <!-- Contador de kilómetros -->
+                        <div class="flex items-baseline justify-center gap-2 my-3">
+                            <span id="km-counter" class="text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter tabular-nums apple-gradient-text">
+                                0
+                            </span>
+                            <span class="text-2xl sm:text-4xl font-bold text-amber-400">km</span>
+                        </div>
+
+                         <!-- Pistas sutiles centradas debajo sin solaparse -->
+                        <div class="mt-6 space-y-3 w-full max-w-md mx-auto">
+                            <div id="hint-1" class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md text-left opacity-0 translate-y-4 transition-all duration-500">
+                                <span class="shrink-0 w-10 h-10 rounded-xl bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.28)] flex items-center justify-center text-xl">🐈‍⬛</span>
+                                <p class="text-base sm:text-lg text-zinc-200 font-medium leading-snug">Una buena playlist para el camino...</p>
+                            </div>
+                            <div id="hint-2" class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md text-left opacity-0 translate-y-4 transition-all duration-500">
+                                <span class="shrink-0 w-10 h-10 rounded-xl bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.28)] flex items-center justify-center text-xl">😊</span>
+                                <p class="text-base sm:text-lg text-zinc-200 font-medium leading-snug">Canelons?? No, para mi</p>
+                            </div>
+                            <div id="hint-3" class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md text-left opacity-0 translate-y-4 transition-all duration-500">
+                                <span class="shrink-0 w-10 h-10 rounded-xl bg-white/15 shadow-[0_0_15px_rgba(255,255,255,0.28)] flex items-center justify-center text-xl">🎮</span>
+                                <p class="text-base sm:text-lg text-white font-semibold leading-snug">O tal vez... un dúo con Jett?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: EL QUIÉN (FOTO DESENFOCADA QUE SE ACLARA) -->
+            <section class="scroll-track" id="track-4">
+                <div class="sticky-stage">
+                    <div class="relative z-10 max-w-md w-full flex flex-col items-center justify-center text-center px-4">
+                        <p class="text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-5">
+                            Última pista
+                        </p>
+
+                        <!-- Marco de foto con blur dinámico -->
+                        <div class="relative mx-auto w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
+                            <img id="friend-photo" src="" alt="Foto con tu mejor amigo" class="w-full h-full object-cover" style="filter: blur(24px); transform: scale(0.9);">
+                            <!-- Fallback visual si no hay foto configurada -->
+                            <div id="friend-photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-900 via-zinc-900 to-amber-900/40 p-6 text-center">
+                                <span class="text-6xl mb-3">🫂</span>
+                                <span class="text-sm font-semibold text-zinc-200">¡Reencuentro pendiente!</span>
+                            </div>
+                        </div>
+
+                        <blockquote id="friend-quote" class="mt-7 text-xl sm:text-2xl font-medium text-white italic opacity-0">
+                            <!-- Se rellena desde CONFIG -->
+                        </blockquote>
+                        <p id="friend-quote-author" class="mt-2 text-sm text-zinc-400 opacity-0">
+                            — Ya sabes quién te espera
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL DEL SCROLL: BOTÓN PARA ABRIR EL REGALO -->
+            <section class="min-h-[100dvh] w-full flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-black via-zinc-950 to-indigo-950/30">
+                <div class="max-w-lg">
+                    <p class="text-zinc-400 text-base sm:text-lg mb-4">
+                        ¿Ya te lo imaginas?
+                    </p>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-10 tracking-tight">
+                        Es hora de hacerlo oficial.
+                    </h2>
+                    <button id="btn-open-gift" class="apple-cta-btn px-10 py-5 rounded-full font-bold text-lg sm:text-xl inline-flex items-center gap-3">
+                        <span>Abrir el regalo</span>
+                        <span class="text-2xl">🎁</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- =========================================================
+         ACTO 3: PÁGINA FINAL (MALETAS + BILLETE + WHATSAPP)
+         ========================================================= -->
+    <section id="act3-final" class="hidden w-full px-4 py-12 sm:py-16">
+        <div class="max-w-lg mx-auto">
+
+            <!-- Zona de las maletas interactivas -->
+            <div class="text-center mb-8">
+                <p id="suitcase-prompt" class="inline-block px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide mb-4 animate-pulse">
+                    👇 Toca las maletas para abrirlas
+                </p>
+
+                <!-- SVG personalizado de dos maletas interactivas -->
+                <div id="suitcases-trigger" class="suitcase-wrapper suitcase-bounce mx-auto w-64 h-44 flex items-center justify-center select-none" role="button" aria-label="Abrir maletas">
+                    <svg viewBox="0 0 280 180" class="w-full h-full drop-shadow-2xl">
+                        <!-- Destellos al abrir -->
+                        <g class="sparkle-burst" fill="#fde047">
+                            <circle cx="140" cy="24" r="5"/>
+                            <circle cx="90" cy="34" r="4"/>
+                            <circle cx="190" cy="34" r="4"/>
+                            <path d="M140 8 L143 18 L153 21 L143 24 L140 34 L137 24 L127 21 L137 18 Z"/>
+                        </g>
+
+                        <!-- MALETA IZQUIERDA (Azul marino) -->
+                        <g transform="translate(30, 52)">
+                            <!-- Asa -->
+                            <path d="M32 10 V0 C32 -5 64 -5 64 0 V10" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Tapa superior animada -->
+                            <g class="suitcase-lid suitcase-lid-left">
+                                <rect x="4" y="10" width="88" height="24" rx="10" fill="#2563eb"/>
+                                <rect x="4" y="24" width="88" height="10" fill="#1d4ed8"/>
+                            </g>
+                            <!-- Cuerpo -->
+                            <rect x="4" y="34" width="88" height="72" rx="10" fill="#1e40af"/>
+                            <!-- Correas doradas -->
+                            <rect x="20" y="10" width="9" height="96" fill="#f59e0b"/>
+                            <rect x="67" y="10" width="9" height="96" fill="#f59e0b"/>
+                            <!-- Etiqueta -->
+                            <rect x="35" y="54" width="26" height="16" rx="4" fill="#fef3c7"/>
+                            <text x="48" y="65" font-size="8" font-weight="bold" fill="#1e3a8a" text-anchor="middle">💙</text>
+                            <!-- Ruedas -->
+                            <circle cx="20" cy="110" r="6" fill="#334155"/>
+                            <circle cx="76" cy="110" r="6" fill="#334155"/>
+                        </g>
+
+                        <!-- MALETA DERECHA (Mostaza / Dorada) -->
+                        <g transform="translate(148, 62)">
+                            <!-- Asa -->
+                            <path d="M32 10 V0 C32 -5 64 -5 64 0 V10" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Tapa superior animada -->
+                            <g class="suitcase-lid suitcase-lid-right">
+                                <rect x="4" y="10" width="88" height="22" rx="10" fill="#f59e0b"/>
+                                <rect x="4" y="22" width="88" height="10" fill="#d97706"/>
+                            </g>
+                            <!-- Cuerpo -->
+                            <rect x="4" y="32" width="88" height="64" rx="10" fill="#b45309"/>
+                            <!-- Correas oscuras -->
+                            <rect x="20" y="10" width="9" height="86" fill="#1e293b"/>
+                            <rect x="67" y="10" width="9" height="86" fill="#1e293b"/>
+                            <!-- Pegatina corazón -->
+                            <text x="48" y="68" font-size="18" text-anchor="middle">❤️</text>
+                            <!-- Ruedas -->
+                            <circle cx="20" cy="100" r="6" fill="#334155"/>
+                            <circle cx="76" cy="100" r="6" fill="#334155"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Contenido revelado al abrir las maletas -->
+            <div id="final-reveal-content" class="hidden fade-in-up">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight gold-text mb-3">
+                        ¡NOS VAMOS A GUISSONA!
+                    </h1>
+                    <p id="ui-final-message" class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+                        <!-- Se rellena desde CONFIG -->
+                    </p>
+                </div>
+
+                <!-- TARJETA DE EMBARQUE / VALE OFICIAL -->
+                <div class="boarding-pass overflow-hidden mb-8">
+                    <!-- Cabecera del billete -->
+                    <div class="bg-zinc-900 text-white px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-400 text-lg">✈️</span>
+                            <span class="text-xs font-bold uppercase tracking-widest">Vale Oficial de Viaje</span>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400">#NAVIDAD-2026</span>
+                    </div>
+
+                    <!-- Cuerpo superior -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Origen</p>
+                                <p class="text-2xl font-extrabold text-zinc-900">CASA</p>
+                            </div>
+                            <div class="flex-1 px-4 flex items-center justify-center">
+                                <div class="w-full border-t-2 border-dotted border-zinc-300 relative flex justify-center">
+                                    <span class="bg-white px-2 -mt-3 text-lg">🚆</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Destino</p>
+                                <p class="text-2xl font-extrabold text-amber-600">GUISSONA</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Motivo</p>
+                                <p id="ui-ticket-reason" class="font-bold text-zinc-900 mt-0.5">Visita obligatoria</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Pasajeros</p>
+                                <p class="font-bold text-zinc-900 mt-0.5">Tú y yo ❤️</p>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Fechas</p>
+                                <p class="font-bold text-zinc-900 mt-0.5">Semana Santa (Tú eliges los días)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Línea de corte con muescas -->
+                    <div class="ticket-divider"></div>
+
+                    <!-- Selector de fechas y confirmación por WhatsApp -->
+                    <div class="p-6 bg-zinc-50">
+                        <p class="text-xs font-bold uppercase tracking-wider text-zinc-600 mb-3">
+                            🗓️ Elige tus fechas favoritas
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <div>
+                                <label for="date-start" class="block text-xs text-zinc-500 mb-1">Fecha de ida</label>
+                                <input type="date" id="date-start" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label for="date-end" class="block text-xs text-zinc-500 mb-1">Fecha de vuelta</label>
+                                <input type="date" id="date-end" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 bg-white text-zinc-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+
+                        <!-- Aviso inline si las fechas no son válidas -->
+                        <p id="date-error-msg" class="hidden text-xs text-rose-600 font-medium mb-3">
+                            Por favor, elige una fecha de vuelta posterior a la de ida.
+                        </p>
+
+                        <button id="btn-whatsapp" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <span>Confirmar fechas por WhatsApp</span>
+                            <span>💬</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enlace sutil para volver a ver las pistas -->
+                <div class="text-center">
+                    <button id="btn-replay" class="text-sm text-zinc-400 hover:text-white underline underline-offset-4 transition-colors py-2 px-4">
+                        ← Volver a ver las pistas
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CONFIGURACIÓN Y LÓGICA JAVASCRIPT
+         ========================================================= -->
+    <script>
+        /**
+         * =================================================================
+         *  CONFIGURACIÓN PERSONALIZABLE (¡EDITA AQUÍ TUS DATOS!)
+         * =================================================================
+         */
+        const CONFIG = {
+            // Nombre de tu novio (aparece en la portada)
+            nombreNovio: "Josete",
+
+            // Nombre de su mejor amigo de Lleida
+            nombreAmigo: "Joui", // Ej: "Marc" o "Carlos"
+
+            // Kilómetros aproximados desde vuestra ciudad hasta Lleida
+            kilometros: 614,
+
+            // Tu número de WhatsApp con prefijo de país, sin '+' ni espacios (Ej: "34612345678")
+            whatsappNumero: "34601733501",
+
+            // Frase mítica que suele decir su amigo (aparece debajo de la foto desenfocada)
+            fraseAmigo: "«Porque sé que su amistad es de las cosas que más aprecias en esta vida»",
+
+            // URL de la foto de fondo para la Pista 1 (carretera/viaje)
+            fotoPista1: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
+
+            // URL de la foto de tu novio con su mejor amigo (cámbiala por vuestra foto real)
+            fotoAmigo: "foto.jpg",
+
+            // Las 2 preguntas de la mini-gincana
+            preguntasGincana: [
+                {
+                    pregunta: "Pregunta 1: Para entrar, una fácil... ¿Quién tiene siempre la razón en esta pareja?",
+                    opciones: [
+                        { texto: "Yo (obviamente)", correcta: false, feedback: "Mmm... respuesta incorrecta 🤨 ¡Vuelve a intentarlo!" },
+                        { texto: "Tú, siempre tú ❤️", correcta: true, feedback: "¡Exacto! Así me gusta, empezamos bien 😉" },
+                        { texto: "Nadie, lo echamos a suertes", correcta: false, feedback: "Buen intento, pero no cuela 😂 Prueba otra vez." }
+                    ]
+                },
+                {
+                    pregunta: "Pregunta 2: ¿Qué es eso que llevas meses diciendo que tienes pendiente hacer?",
+                    opciones: [
+                        { texto: "Vender la furgo", correcta: false, feedback: "Ojalá, pero sabemos que no es eso 😅" },
+                        { texto: "Ir al gym", correcta: false, feedback: "Jajaja, frío, muy frío 🥶" },
+                        { texto: "Hacer esa visita pendiente que nunca cuadra", correcta: true, feedback: "¡BINGO! Se acabaron las excusas ✨" }
+                    ]
+                }
+            ]
+        };
+
+        /**
+         * =================================================================
+         *  INICIALIZACIÓN DE CONTENIDO DINÁMICO
+         * =================================================================
+         */
+        document.getElementById('ui-boyfriend-name').textContent = CONFIG.nombreNovio;
+        document.getElementById('ui-slide1-img').src = CONFIG.fotoPista1;
+        document.getElementById('friend-quote').textContent = CONFIG.fraseAmigo;
+        document.getElementById('ui-ticket-reason').textContent = `Visita obligatoria a ${CONFIG.nombreAmigo}`;
+        document.getElementById('ui-final-message').innerHTML =
+            `Esta Semana Santa por fin vamos a ver a <strong class="text-white">${CONFIG.nombreAmigo}</strong>. Solo tienes que elegir los días que prefieras y hacer la maleta.`;
+
+        const friendPhotoEl = document.getElementById('friend-photo');
+        const friendFallbackEl = document.getElementById('friend-photo-fallback');
+        friendPhotoEl.src = CONFIG.fotoAmigo;
+        friendPhotoEl.onerror = () => {
+            friendPhotoEl.style.display = 'none';
+            friendFallbackEl.classList.remove('hidden');
+        };
+
+        /**
+         * =================================================================
+         *  EFECTO DE NIEVE SUTIL (CANVAS ACTO 1)
+         * =================================================================
+         */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowFlakes = [];
+        let snowActive = true;
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            resizeSnowCanvas();
+            snowFlakes = [];
+            const count = Math.min(70, Math.floor(window.innerWidth / 12));
+            for (let i = 0; i < count; i++) {
+                snowFlakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.5 + 0.8,
+                    d: Math.random() * 1 + 0.3,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+        }
+
+        function drawSnow() {
+            if (!snowActive) {
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                return;
+            }
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            for (let f of snowFlakes) {
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                snowCtx.fill();
+
+                f.y += f.d;
+                f.x += Math.sin(f.y * 0.01) * 0.4;
+
+                if (f.y > snowCanvas.height) {
+                    f.y = -5;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', resizeSnowCanvas);
+        initSnow();
+        drawSnow();
+
+        /**
+         * =================================================================
+         *  ACTO 1: LÓGICA DE LA MINI-GINCANA
+         * =================================================================
+         */
+        const greetingScreen = document.getElementById('greeting-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const unlockedScreen = document.getElementById('unlocked-screen');
+        const quizStepBadge = document.getElementById('quiz-step-badge');
+        const quizQuestionEl = document.getElementById('quiz-question');
+        const quizOptionsEl = document.getElementById('quiz-options');
+        const quizFeedbackEl = document.getElementById('quiz-feedback');
+        const act2El = document.getElementById('act2-scrollytelling');
+
+        let currentQuestionIdx = 0;
+
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+            greetingScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            quizScreen.classList.add('fade-in-up');
+            renderQuestion(0);
+        });
+
+        function renderQuestion(idx) {
+            const q = CONFIG.preguntasGincana[idx];
+            quizStepBadge.textContent = `Prueba ${idx + 1} de ${CONFIG.preguntasGincana.length}`;
+            quizQuestionEl.textContent = q.pregunta;
+            quizOptionsEl.innerHTML = '';
+            quizFeedbackEl.classList.add('hidden');
+
+            q.opciones.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn w-full text-left px-5 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium text-sm sm:text-base';
+                btn.textContent = opt.texto;
+
+                btn.addEventListener('click', () => handleAnswer(opt, btn));
+                quizOptionsEl.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(option, btnEl) {
+            quizFeedbackEl.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-200', 'bg-emerald-500/20', 'text-emerald-200');
+
+            if (option.correcta) {
+                btnEl.classList.add('border-emerald-400', 'bg-emerald-500/20');
+                quizFeedbackEl.classList.add('bg-emerald-500/20', 'text-emerald-200');
+                quizFeedbackEl.textContent = option.feedback;
+
+                // Desactivar botones temporalmente
+                Array.from(quizOptionsEl.children).forEach(b => b.disabled = true);
+
+                setTimeout(() => {
+                    currentQuestionIdx++;
+                    if (currentQuestionIdx < CONFIG.preguntasGincana.length) {
+                        renderQuestion(currentQuestionIdx);
+                    } else {
+                        unlockExperience();
+                    }
+                }, 1100);
+            } else {
+                btnEl.classList.add('shake', 'border-rose-400/60');
+                quizFeedbackEl.classList.add('bg-rose-500/20', 'text-rose-200');
+                quizFeedbackEl.textContent = option.feedback;
+                setTimeout(() => btnEl.classList.remove('shake'), 450);
+            }
+        }
+
+        function unlockExperience() {
+            quizScreen.classList.add('hidden');
+            unlockedScreen.classList.remove('hidden');
+            act2El.classList.remove('hidden');
+            document.body.classList.remove('locked');
+        }
+
+        /**
+         * =================================================================
+         *  ACTO 2: MOTOR DE SCROLLYTELLING ESTILO APPLE
+         * =================================================================
+         */
+        const track1 = document.getElementById('track-1');
+        const track2 = document.getElementById('track-2');
+        const track3 = document.getElementById('track-3');
+        const track4 = document.getElementById('track-4');
+
+        // Elementos animados
+        const s1Bg = document.getElementById('s1-bg');
+        const s1Content = document.getElementById('s1-content');
+        const s1Sub = document.getElementById('s1-sub');
+
+        const s2Content = document.getElementById('s2-content');
+        const s2Icon = document.getElementById('s2-icon');
+        const s2Sub = document.getElementById('s2-sub');
+
+        const kmCounter = document.getElementById('km-counter');
+        const hint1 = document.getElementById('hint-1');
+        const hint2 = document.getElementById('hint-2');
+        const hint3 = document.getElementById('hint-3');
+
+        const friendQuote = document.getElementById('friend-quote');
+        const friendQuoteAuthor = document.getElementById('friend-quote-author');
+
+        // Calcula el progreso [0..1] de un track sticky respecto a la ventana
+        function getTrackProgress(el) {
+            const rect = el.getBoundingClientRect();
+            const scrollable = el.offsetHeight - window.innerHeight;
+            if (scrollable <= 0) return 0;
+            return Math.min(1, Math.max(0, -rect.top / scrollable));
+        }
+
+        let scrollTicking = false;
+
+        function updateScrollytelling() {
+            scrollTicking = false;
+            if (act2El.classList.contains('hidden')) return;
+
+            // Ocultar nieve cuando entramos de lleno en el Acto 2 negro
+            const act2Top = act2El.getBoundingClientRect().top;
+            snowCanvas.style.opacity = act2Top < window.innerHeight * 0.4 ? '0' : '1';
+            snowCanvas.style.transition = 'opacity 0.6s ease';
+
+            // --- SLIDE 1: EL PLAN ---
+            const p1 = getTrackProgress(track1);
+            const scale1 = 1 + p1 * 0.25;
+            s1Bg.style.transform = `scale(${scale1})`;
+            s1Bg.style.opacity = 0.25 + p1 * 0.35;
+            s1Content.style.transform = `scale(${0.92 + p1 * 0.1})`;
+            s1Sub.style.opacity = Math.max(0, Math.min(1, (p1 - 0.25) * 2.5));
+
+            // --- SLIDE 2: EL CUÁNDO ---
+            const p2 = getTrackProgress(track2);
+            s2Icon.style.transform = `scale(${0.85 + p2 * 0.2}) rotate(${(p2 - 0.5) * 8}deg)`;
+            s2Content.style.opacity = p2 < 0.05 ? 0.4 : 1;
+            s2Sub.style.opacity = Math.max(0, Math.min(1, (p2 - 0.3) * 2.5));
+
+            // --- SLIDE 3: EL DÓNDE (ODÓMETRO + PISTAS) ---
+            const p3 = getTrackProgress(track3);
+            // Sube progresivamente de 0 a CONFIG.kilometros entre progress 0.1 y 0.75
+            const kmProgress = Math.min(1, Math.max(0, (p3 - 0.1) / 0.65));
+            const currentKm = Math.round(kmProgress * CONFIG.kilometros);
+            kmCounter.textContent = currentKm;
+
+            hint1.style.opacity = p3 > 0.25 ? '1' : '0';
+            hint2.style.opacity = p3 > 0.5 ? '1' : '0';
+            hint3.style.opacity = p3 > 0.72 ? '1' : '0';
+
+            // --- SLIDE 4: EL QUIÉN (BLUR PROGRESIVO) ---
+            const p4 = getTrackProgress(track4);
+            // De blur(24px) y scale(0.9) hasta blur(0px) y scale(1)
+            const focusProgress = Math.min(1, p4 / 0.8);
+            const blurVal = Math.max(0, 24 * (1 - focusProgress));
+            const imgScale = 0.9 + focusProgress * 0.1;
+            friendPhotoEl.style.filter = `blur(${blurVal.toFixed(1)}px)`;
+            friendPhotoEl.style.transform = `scale(${imgScale.toFixed(3)})`;
+
+            const quoteOpacity = Math.max(0, Math.min(1, (p4 - 0.45) * 2.5));
+            friendQuote.style.opacity = quoteOpacity;
+            friendQuoteAuthor.style.opacity = quoteOpacity;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateScrollytelling);
+                scrollTicking = true;
+            }
+        }, { passive: true });
+
+        /**
+         * =================================================================
+         *  ACTO 3: TRANSICIÓN, CONFETI, MALETAS Y WHATSAPP
+         * =================================================================
+         */
+        const mainExpEl = document.getElementById('main-experience');
+        const act3El = document.getElementById('act3-final');
+        const suitcasesTrigger = document.getElementById('suitcases-trigger');
+        const suitcasePrompt = document.getElementById('suitcase-prompt');
+        const finalRevealContent = document.getElementById('final-reveal-content');
+
+        // Abrir página final
+        document.getElementById('btn-open-gift').addEventListener('click', () => {
+            snowActive = false;
+            mainExpEl.classList.add('hidden');
+            act3El.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            launchConfetti();
+        });
+
+        // Interacción al tocar las maletas
+        let suitcasesOpened = false;
+        suitcasesTrigger.addEventListener('click', () => {
+            if (suitcasesOpened) return;
+            suitcasesOpened = true;
+            suitcasesTrigger.classList.remove('suitcase-bounce');
+            suitcasesTrigger.classList.add('suitcases-opened');
+            suitcasePrompt.textContent = '✨ ¡Maletas listas!';
+            suitcasePrompt.classList.remove('animate-pulse');
+            finalRevealContent.classList.remove('hidden');
+            launchConfetti();
+        });
+
+        // Botón "Volver a ver las pistas"
+        document.getElementById('btn-replay').addEventListener('click', () => {
+            act3El.classList.add('hidden');
+            mainExpEl.classList.remove('hidden');
+            snowActive = true;
+            drawSnow();
+            // Ir al inicio del Acto 2
+            act2El.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Botón confirmar fechas por WhatsApp
+        document.getElementById('btn-whatsapp').addEventListener('click', () => {
+            const startVal = document.getElementById('date-start').value;
+            const endVal = document.getElementById('date-end').value;
+            const errorMsg = document.getElementById('date-error-msg');
+            errorMsg.classList.add('hidden');
+
+            let mensaje = `¡Me ha encantado el regalo! 😍 ¡Trato hecho, nos vamos a Guissona a ver a ${CONFIG.nombreAmigo} en Semana Santa! 🧳✨`;
+
+            if (startVal && endVal) {
+                if (endVal < startVal) {
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+                const formatES = (iso) => iso.split('-').reverse().join('/');
+                mensaje = `¡Me ha encantado el regalo! 😍 ¡Trato hecho! Vamos a Guissona a ver a ${CONFIG.nombreAmigo} del ${formatES(startVal)} al ${formatES(endVal)} 🧳🚆✨`;
+            } else if (startVal) {
+                const formatES = (iso) => iso.split('-').reverse().join('/');
+                mensaje = `¡Me ha encantado el regalo! 😍 ¡Trato hecho! Vamos a Guissona a ver a ${CONFIG.nombreAmigo} a partir del ${formatES(startVal)} 🧳🚆✨`;
+            }
+
+            const url = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        });
+
+        /**
+         * =================================================================
+         *  MOTOR DE CONFETI LIGERO (CANVAS ACTO 3)
+         * =================================================================
+         */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiRunning = false;
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            const colors = ['#f59e0b', '#fde047', '#38bdf8', '#fb7185', '#34d399', '#ffffff'];
+
+            for (let i = 0; i < 90; i++) {
+                confettiParticles.push({
+                    x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 160,
+                    y: confettiCanvas.height * 0.35,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1) * 14 - 4,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiRunning) {
+                confettiRunning = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0.02 && p.y < confettiCanvas.height + 20);
+
+            for (let p of confettiParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.32; // Gravedad
+                p.vx *= 0.985; // Fricción aire
+                p.rot += p.vRot;
+                p.alpha -= 0.008;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                cCtx.restore();
+            }
+
+            if (confettiParticles.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiRunning = false;
+            }
+        }
+    </script>
+</body>
+</html>
