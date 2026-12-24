@@ -287,6 +287,14 @@
     <canvas id="snow-canvas"></canvas>
     <canvas id="confetti-canvas"></canvas>
 
+    <!-- Música de fondo -->
+    <audio id="bg-music" src="./sedeti.mp3" loop preload="auto"></audio>
+
+    <!-- Botón flotante para silenciar/activar música -->
+    <button id="btn-music-toggle" class="hidden fixed top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center text-lg shadow-lg active:scale-95 transition-all" aria-label="Activar o silenciar música">
+        🔊
+    </button>
+
     <!-- =========================================================
          VISTA PRINCIPAL (ACTO 1 + ACTO 2)
          ========================================================= -->
@@ -793,14 +801,31 @@
         const quizOptionsEl = document.getElementById('quiz-options');
         const quizFeedbackEl = document.getElementById('quiz-feedback');
         const act2El = document.getElementById('act2-scrollytelling');
+        const bgMusic = document.getElementById('bg-music');
+        const btnMusicToggle = document.getElementById('btn-music-toggle');
 
         let currentQuestionIdx = 0;
 
         document.getElementById('btn-start-quiz').addEventListener('click', () => {
+            bgMusic.volume = 0.4;
+            bgMusic.play().catch(() => {});
+            btnMusicToggle.classList.remove('hidden');
+
             greetingScreen.classList.add('hidden');
             quizScreen.classList.remove('hidden');
             quizScreen.classList.add('fade-in-up');
             renderQuestion(0);
+        });
+
+        // Botón para pausar/reanudar la música
+        btnMusicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                btnMusicToggle.textContent = '🔊';
+            } else {
+                bgMusic.pause();
+                btnMusicToggle.textContent = '🔇';
+            }
         });
 
         function renderQuestion(idx) {
